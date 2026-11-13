@@ -5,7 +5,7 @@ description: Write or review the non-English text of a website or app, so it rea
 
 # Translation
 
-Version 0.1 (2026-10-09). The highwaybus repo keeps its own copy in `.claude/skills/translation`.
+Version 0.2 (2026-10-20). The highwaybus repo keeps its own copy in `.claude/skills/translation`.
 
 A translation is done when a native reader cannot tell it was translated, and the same thing has the same name everywhere in the product. Meaning comes from the source; wording comes from the target language.
 
