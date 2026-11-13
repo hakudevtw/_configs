@@ -5,7 +5,6 @@
 
 ## 終端機與 Shell
 
-
 | 工具                      | 是什麼                             | 先試試看                                    | 文件                                                           |
 | ----------------------- | ------------------------------- | --------------------------------------- | ------------------------------------------------------------ |
 | Ghostty                 | 終端機，設定在 `configs/ghostty`       | `Cmd+,` 開設定檔                            | [文件](https://ghostty.org/docs)                               |
@@ -16,11 +15,7 @@
 | fzf                     | 模糊搜尋                            | `Ctrl-R` 搜歷史、`Ctrl-T` 選檔案、`Alt-C` 切換資料夾 | [repo](https://github.com/junegunn/fzf)                      |
 | zoxide                  | 會學習你常去資料夾的 `cd`                 | `z proj` 跳到最常用、名稱含 proj 的資料夾；`zi` 互動式選擇 | [repo](https://github.com/ajeetdsouza/zoxide)                |
 
-
-
-
 ## Git 與 GitHub
-
 
 | 工具        | 是什麼                                                              | 先試試看                                                             | 文件                                               |
 | --------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------ |
@@ -28,9 +23,6 @@
 | lazygit   | git 的終端機介面                                                       | 看下面的「lazygit 說明書」                                                | [repo](https://github.com/jesseduffield/lazygit) |
 | git-delta | 好讀的 diff。連結 `configs/gitconfig` 之後，`git diff`、`git log -p` 會自動使用 | 在 diff 裡按 `n`／`N` 跳到下一個／上一個檔案                                    | [文件](https://dandavison.github.io/delta/)        |
 | lefthook  | git hooks 執行器，只有放了 `lefthook.yml` 的 repo 才會啟用                    | 在那樣的 repo 裡執行 `lefthook install`                                 | [文件](https://lefthook.dev/)                      |
-
-
-
 
 ### lazygit 說明書
 
@@ -59,15 +51,11 @@
   ```
 - 這是文字畫的 graph（彩色線條），不能點。沒有 lazygit 時：`git log --graph --oneline --all --decorate`。
 
-
-
 #### 建分支（面板 3、4）
 
 - 分支面板 `n`：從目前位置建新分支。
 - Commits 面板選一個 commit 按 `n`：從那個 commit 開新分支。
 - 分支面板：`space` 切換、`M` 合併進目前分支、`f` fast-forward、`d` 刪除。
-
-
 
 #### 整理 commit：squash、fixup、改順序（面板 4）
 
@@ -83,8 +71,6 @@
 2. 有衝突時，到檔案面板（`2`），選衝突的檔案按 `Enter` 進入衝突畫面。
 3. 衝突畫面：`↑／↓` 選區塊、`←／→` 在衝突之間移動、`space` 採用選中的那一邊、`b` 兩邊都留、`z` 復原、`e` 用編輯器手動改、`Esc` 回檔案面板。
 4. 解完在檔案面板 `space` 暫存，再按 `m`（merge／rebase 選項）選 continue；想放棄選 abort，會回到 rebase 之前的狀態。
-
-
 
 #### 救命
 
@@ -102,10 +88,7 @@
 - [搜尋](https://github.com/jesseduffield/lazygit/blob/master/docs/Searching.md)
 - [所有文件目錄](https://github.com/jesseduffield/lazygit/tree/master/docs)
 
-
-
 ## 舊指令的現代替代品
-
 
 | 工具      | 取代           | 先試試看                                               | 文件                                                               |
 | ------- | ------------ | -------------------------------------------------- | ---------------------------------------------------------------- |
@@ -120,7 +103,6 @@
 | tlrc    | 簡短的 `man`    | `tldr tar`                                         | [repo](https://github.com/tldr-pages/tlrc)                       |
 | tree    |              | `tree -L 2`（保留它，因為 agent 和文件會直接呼叫）                 |                                                                  |
 
-
 `eza`、`bat` 刻意不用 alias 蓋掉 `ls`、`cat`：alias 可能改變 Claude Code 解析的輸出格式。請自己打新名字。
 
 ## 執行環境：mise
@@ -133,10 +115,7 @@ Node、pnpm、bun 的版本寫在 `configs/mise.toml`（連結到 `~/.config/mis
 - 只為某個 repo 固定版本：`mise use node@22`（會寫出 `mise.toml`）。文件：[mise.jdx.dev](https://mise.jdx.dev/)。
 - 刻意不全域安裝 yarn：專案需要時再在那個專案裡加。
 
-
-
 ## 網路與機密
-
 
 | 工具                  | 是什麼                        | 先試試看                                                                 | 文件                                                                                   |
 | ------------------- | -------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -145,11 +124,9 @@ Node、pnpm、bun 的版本寫在 `configs/mise.toml`（連結到 `~/.config/mis
 | Bitwarden CLI（`bw`） | 在終端機讀 Bitwarden 裡的機密       | `bw login`、`bw unlock`、`bw list items --search 名稱`（怎麼拿來管 token：還沒決定） | [文件](https://bitwarden.com/help/cli/)                                                |
 | mas                 | 用命令列裝 Mac App Store 的 app  | `mas list`、`mas install <id>`（要先登入 App Store）                        | [repo](https://github.com/mas-cli/mas)                                               |
 
-
 用手機看開發中的網站：手機和 Mac 連同一個 Wi-Fi，開 `http://<Mac 的 IP>:3000`（Next.js 啟動時會印出 Network 網址）。不同網路或需要 HTTPS 時，用 cloudflared。
 
 ## App
-
 
 | App                          | 是什麼                                 | 備註                                                                                                                              | 文件                                                     |
 | ---------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
@@ -172,13 +149,9 @@ Node、pnpm、bun 的版本寫在 `configs/mise.toml`（連結到 `~/.config/mis
 | Slack、Linear                 | 公司 profile                          |                                                                                                                                 |                                                        |
 | Discord、NordVPN、IINA         | 個人 profile                          |                                                                                                                                 |                                                        |
 
-
-
-
 ## 快捷鍵速查
 
 每天用的先背這 7 個，其他用到再查。視窗管理的快捷鍵要在 Raycast 裡手動設（指令名稱 → `Cmd+K` → Configure Command），無法寫進腳本。
-
 
 | 快捷鍵                | 用途              | 什麼時候用                 |
 | ------------------ | --------------- | --------------------- |
@@ -190,9 +163,7 @@ Node、pnpm、bun 的版本寫在 `configs/mise.toml`（連結到 `~/.config/mis
 | `Cmd+Shift+.`      | Finder 顯示或隱藏隱藏檔 | 要看 `.git`、`.zshrc` 時  |
 | `Cmd+Shift+G`      | Finder 跳到路徑     | 貼上路徑直接到               |
 
-
 用到再查：
-
 
 | 快捷鍵                       | 用途                                        |
 | ------------------------- | ----------------------------------------- |
@@ -204,7 +175,6 @@ Node、pnpm、bun 的版本寫在 `configs/mise.toml`（連結到 `~/.config/mis
 | `Cmd+Option+L`            | Finder 到下載項目                              |
 | `Fn+Q`                    | 快速備忘錄（見 [APPLE_NOTES.md](APPLE_NOTES.md)） |
 | `Cmd+Option+F`            | 在備忘錄搜尋全部                                  |
-
 
 外接鍵盤 K500E-B94 由 Karabiner 對調左 Cmd 與左 Option，上表的 `Cmd`、`Option` 指對調後的結果。
 
@@ -230,7 +200,6 @@ Raycast 的快捷鍵、別名、擴充功能的開關存在它自己的加密資
 
 ### 快捷鍵與 Favorites
 
-
 | 項目                | 設定                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------ |
 | Raycast           | `Cmd+Space`（Spotlight 的快捷鍵由 `macos-defaults.sh` 保持關閉）                                |
@@ -238,13 +207,9 @@ Raycast 的快捷鍵、別名、擴充功能的開關存在它自己的加密資
 | 視窗管理              | `Ctrl+Opt` 加方向鍵（半邊）、`Return` 或 `M`（最大化）；每個指令要打勾啟用                                    |
 | Favorites         | 只放 Dock 沒有的指令：List Repos、Coffee、Kill Process、Color Picker、Translate。Dock 上固定的 app 不放 |
 
-
-
-
 ### 別名
 
 先設前六個，其餘用過幾天再補。
-
 
 | 別名                    | 指令                                                                                         |
 | --------------------- | ------------------------------------------------------------------------------------------ |
@@ -258,15 +223,11 @@ Raycast 的快捷鍵、別名、擴充功能的開關存在它自己的加密資
 | `tab`                 | Google Chrome 的 Search Tabs                                                                |
 | `url`、`jwt`、`ts`、`fj` | DevUtils 的 URL Parser、JWT Debugger、Unix Time Converter，Format JSON 的 Format Clipboard JSON |
 
-
-
-
 ### 內建擴充功能：停用
 
 AI、Dictation、Screen Awareness、MCP（Raycast 的 MCP 只給 Raycast AI 用，和 Claude 的 MCP 無關）、Raycast for Teams、Raycast Notes、Raycast Focus、Typing Practice、Contacts、Calendar、Apple Shortcuts、Dictionary。Script Commands 要開，見下方。
 
 ### 商店擴充功能
-
 
 | 擴充功能          | 留的指令                                                                                                              | 備註                                                                                                      |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -284,7 +245,6 @@ AI、Dictation、Screen Awareness、MCP（Raycast 的 MCP 只給 Raycast AI 用�
 | Format JSON   | Format Clipboard JSON、Format Selected JSON                                                                        |                                                                                                         |
 | Mole          | Uninstall App、Analyze Disk、Purge Dev Artifacts                                                                    | 需要命令列的 `mo`；會刪東西的 Clean System 等關掉                                                                      |
 | Slack、Linear  | 家裡不用，工作那台再看                                                                                                       | Slack 要 `xoxp-` Token，需公司許可；Token 存 Bitwarden，不貼到聊天                                                     |
-
 
 Cloud Sync 是 Pro 功能，不買；兩台之間用 Export／Import。
 
