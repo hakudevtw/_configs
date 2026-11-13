@@ -45,19 +45,5 @@
     "type": "command",
     "command": "python3 \"$HOME/.claude/hooks/statusline.py\""
   },
-  "pluginConfigs": {
-    "ipc@inline": {
-      "options": {
-        "reviewer": "",
-        "spreadsheetId": "",
-        "mode": "solo"
-      }
-    },
-    "ipc@ipc-workflow": {
-      "options": {
-        "mode": "solo"
-      }
-    }
-  },
   "theme": "dark"
 }
