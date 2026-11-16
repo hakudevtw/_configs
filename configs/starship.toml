@@ -1,5 +1,6 @@
 # Ported from the previous spaceship.zsh: time, user, dir, git, node, package, then the prompt on its own line.
 add_newline = true
+command_timeout = 2000
 
 format = """$time$username$directory$git_branch$git_status$nodejs$package
 $character"""
