@@ -231,7 +231,7 @@ AI、Dictation、Screen Awareness、MCP（Raycast 的 MCP 只給 Raycast AI 用�
 
 | 擴充功能          | 留的指令                                                                                                              | 備註                                                                                                      |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Git Repos     | List Repos                                                                                                        | Repo Scan Path `~/Documents/projects`，深度 3；Enter 用 Cursor 開，Cmd+Enter 用 Finder。Ghostty 無法在指定資料夾開新視窗，不要設 |
+| Git Repos     | List Repos                                                                                                        | Repo Scan Path `~/Developer`，深度 3；Enter 用 Cursor 開，Cmd+Enter 用 Finder。Ghostty 無法在指定資料夾開新視窗，不要設 |
 | Port Manager  | Open Ports、Kill Process Listening on                                                                              | Kill Signal 選 SIGTERM；關掉選單列                                                                             |
 | Kill Process  | Kill Process                                                                                                      | 開 Show Process Path；不要開「不再確認」                                                                           |
 | Color Picker  | Pick Color、Convert Color、Organize Colors                                                                          | 關選單列                                                                                                    |

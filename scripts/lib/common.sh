@@ -33,7 +33,7 @@ link_path() {
     return 0
   fi
 
-  ln -sf "$src" "$dest"
+  ln -sfn "$src" "$dest"
   ok "Linked $dest → $src"
 }
 
