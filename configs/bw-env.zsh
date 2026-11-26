@@ -1,4 +1,5 @@
 # bw-env: load the Bitwarden folder "env" into THIS terminal session.
+# `bw-env work` loads the folder "env-work" instead (work keys stay out of personal terminals).
 # Each item in the folder is one variable: item name = variable name, password field = value.
 # Nothing is written to disk and values are never printed; closing the window drops them.
 # Sourced from configs/zshrc.
@@ -18,10 +19,10 @@ bw-env() {
 
   bw sync >/dev/null 2>&1
 
-  local folder_id
-  folder_id="$(bw list folders 2>/dev/null | jq -r '.[] | select(.name == "env") | .id' | head -1)"
+  local folder="env${1:+-$1}" folder_id
+  folder_id="$(bw list folders 2>/dev/null | jq -r --arg f "$folder" '.[] | select(.name == $f) | .id' | head -1)"
   if [ -z "$folder_id" ]; then
-    echo "No Bitwarden folder named 'env'. Create it in the app and add one item per variable." >&2
+    echo "No Bitwarden folder named '$folder'. Create it in the app and add one item per variable." >&2
     return 1
   fi
 
@@ -37,7 +38,7 @@ bw-env() {
     | jq -r '.[] | select(.login.password != null) | "\(.name)\t\(.login.password)"')
 
   if [ ${#loaded[@]} -eq 0 ]; then
-    echo "The 'env' folder has no items with a password yet." >&2
+    echo "The '$folder' folder has no items with a password yet." >&2
     return 1
   fi
   echo "Loaded: ${loaded[*]}"

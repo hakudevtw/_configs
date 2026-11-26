@@ -18,6 +18,7 @@
 | Finance | 銀行、證券、保險、支付、信用卡 |
 | Dev | 開發服務與其復原碼（AWS、Vercel、各種 API 服務） |
 | env | 兩台電腦共用的個人金鑰，由 `bw-env` 載入。專案專用的金鑰不要放這裡 |
+| env-work | 公司用、要給程式讀的金鑰，由 `bw-env work` 載入。只放金鑰；公司帳號的登入資料放 Work，不要混進來（`bw-env` 會把資料夾裡每個密碼都載入） |
 | Work | 公司帳號。換公司時整個資料夾一起處理 |
 | Shopping | 購物網站、會員 |
 | Social | 社群帳號 |
@@ -86,7 +87,9 @@
 bw-env
 ```
 
-它會把 `env` 資料夾載入**目前這個終端機**，只印名稱不印值，關掉視窗就消失，不寫入任何檔案。實作在 [configs/bw-env.zsh](../configs/bw-env.zsh)。想讓 Claude Code 看到，先在同一個終端機跑 `bw-env`，再從那裡啟動它。
+公司用的金鑰放 `env-work`，用 `bw-env work` 載入，個人的終端機就不會帶著公司金鑰。
+
+它會把資料夾載入**目前這個終端機**，只印名稱不印值，關掉視窗就消失，不寫入任何檔案。實作在 [configs/bw-env.zsh](../configs/bw-env.zsh)。想讓 Claude Code 看到，先在同一個終端機跑 `bw-env`，再從那裡啟動它。
 
 ## 後續策略
 
