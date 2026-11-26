@@ -14,6 +14,7 @@
 | zsh-syntax-highlighting | 指令不合法時顯示紅色                      | 直接打字就會看到                                | [repo](https://github.com/zsh-users/zsh-syntax-highlighting) |
 | fzf                     | 模糊搜尋                            | `Ctrl-R` 搜歷史、`Ctrl-T` 選檔案、`Alt-C` 切換資料夾 | [repo](https://github.com/junegunn/fzf)                      |
 | zoxide                  | 會學習你常去資料夾的 `cd`                 | `z proj` 跳到最常用、名稱含 proj 的資料夾；`zi` 互動式選擇 | [repo](https://github.com/ajeetdsouza/zoxide)                |
+| herdr（選用，試用中）          | 在一個終端機裡管多個 coding agent，側欄標出誰在跑、誰在等你 | `herdr` 開啟；`herdr workspace create --cwd <資料夾> --label <名稱> --focus` 開一個任務的工作區；`herdr workspace list` | [文件](https://herdr.dev/docs/)                                  |
 
 ## Git 與 GitHub
 

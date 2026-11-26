@@ -35,6 +35,8 @@
 # cask "codex"
 # opencode：開源的 coding agent 命令列。
 # brew "opencode"
+# herdr：在一個終端機裡管多個 coding agent（Claude Code、Codex），側欄標出誰在跑、誰在等你；關掉終端機也繼續跑。同時跑很多張票時才划算。家裡電腦已裝（2026-11 試用）；先 `bw-env work` 再開，窗格才帶得到公司金鑰。`herdr integration install claude` 會改寫 settings.json，不要對共用的設定跑。
+# brew "herdr"
 
 # CleanShot X：評測最常排第一的付費截圖工具（區域／視窗／卷動／定時截圖、精緻標註、錄影與 GIF、OCR、雲端分享連結），約 29 美元。考慮購買；買了就取代 Shottr（把 Brewfile 的 shottr 換成它）。
 # cask "cleanshot"
