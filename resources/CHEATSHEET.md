@@ -2,9 +2,29 @@
 
 只收實際設定過、或每天會用到的。來源標在每一節；工具更新後，以各工具的 help 為準。
 
-## herdr 桌面版（`~/.config/herdr-app/keys.json`）
+## herdr 日常怎麼用
 
-用法：一個 space ＝ 一個資料夾（repo 或 worktree），一個 tab ＝ 一件事，一個 pane ＝ 一個畫面。關掉視窗，終端機和 agent 會繼續跑。
+一個 space ＝ 一個資料夾，一個 tab ＝ 一件事，一個 pane ＝ 一個畫面。公司專案怎麼跑一張票，看 ipc-workflow 的說明。
+
+```
+專案 A          ← 專案主資料夾：規劃、問問題
+  └ 分支 x      ← 一個 worktree 一個 space（用 Open worktree 打開，排在專案底下）
+專案 B
+```
+
+- **開工**：在要用的 space 按 `cmd-t` → 需要金鑰就先跑 `bw-env`（公司是 `bw-env work`）→ `claude`（或 `claude --resume` 接舊的）。每個新 tab、每個切出來的畫面都是新的 shell，金鑰要重新載入。
+- **tab 什麼時候開**：tab ＝ 同時進行的事。一個 space 通常一個 tab 就夠；要同時做另一件事、另外問問題才多開。跑 dev server、`git log`、測試監看用 `cmd-d` 在同一個 tab 切畫面。
+- **context 太高**：不用開新 tab，在同一個 tab `/clear`（或 `/exit` 再 `claude`）。最好在一個段落做完時清；中途要清，先請它把決定和下一步寫進檔案。狀態列的 `ctx` 超過一半左右就是好時機；不清的話會自動壓縮，但細節會變模糊。
+- **找誰在等我**：左下 Agents 的「Needs you」，或 `cmd-]` / `cmd-[` 逐一跳。
+- **收尾**：一件事做完就關 tab；分支合併後就關掉那個 worktree 的 space。
+- **關掉視窗或 herdr 更新**：終端機和 Claude 會繼續跑，打開就接回來。
+- **重開機、登出**：版面還在，但 Claude 停了。每個 tab 重新載入金鑰 → `claude --resume`，從清單選回原本的 session。
+- **`--resume` 前先看 `pwd`**：在別的資料夾接回 session，space 會記錯資料夾。
+- **desktop 什麼時候用**：要內建瀏覽器預覽、開分支 session 或 artifact 時。同一個帳號可以兩邊混用，但同一個 session 不要兩邊同時開。
+
+## herdr 桌面版快捷鍵（`~/.config/herdr-app/keys.json`）
+
+關掉視窗，終端機和 agent 會繼續跑。
 
 | 鍵 | 作用 |
 |---|---|
@@ -22,23 +42,13 @@
 | `cmd-b` | 收起 / 展開側欄 |
 | `cmd-p` | 快速切換 |
 | `cmd-shift-p` | 指令面板（忘記快捷鍵時從這裡找） |
-| `cmd-shift-l` | 切換版面（`main-chat` ↔ `main`） |
+| `cmd-shift-l` | 切換版面 |
 | `cmd-/` | 說明 |
 | `cmd-f` | 在終端機裡搜尋 |
 | `ctrl-v` | 貼圖片進終端機 |
-| `ctrl-shift-j` | Claude 終端機 ↔ 聊天畫面（claude-chat mod） |
 | `ctrl-alt-shift-escape` | 改壞時救命：恢復預設版面與快捷鍵 |
 
-公司專案：`cmd-t` 開 Terminal → `bw-env work` → `claude`。從 + 選單直接開 Claude Code 不會帶公司金鑰。
-
-### claude-chat 聊天畫面
-
-| 鍵 | 作用 |
-|---|---|
-| `Enter` / `shift-Enter` | 送出 / 換行 |
-| `ctrl-Enter` | 立刻送出排隊中的訊息 |
-| `1`～`9`、`Esc` | 回答權限或問題卡片（輸入框是空的時候） |
-| `/` | 指令清單；`/usage` 用量、`/model` 換模型（只改這個 session）、`/tui` 回終端機 |
+需要金鑰的專案：`cmd-t` 開 Terminal → `bw-env` → `claude`。從 + 選單直接開 Claude Code 不會帶金鑰。
 
 ## Claude Code（終端機）
 
