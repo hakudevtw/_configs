@@ -190,6 +190,7 @@ skill-list                          # 清單，並檢查 lock／repo／~/.claude
 ## 其他文件
 
 - [resources/TOOLS.md](resources/TOOLS.md)：每個工具是什麼、怎麼用、官方文件連結
+- [resources/CHEATSHEET.md](resources/CHEATSHEET.md)：快捷鍵與常用指令速查（herdr、Claude Code、Ghostty、shell）
 - [Agent Skills](agent-skills/README.md)：skills 的說明
 - [App 清單](resources/APPLICATIONS.md)：Brewfile 以外的 app
 - [Bitwarden 整理規則](resources/BITWARDEN.md)：資料夾、命名、欄位
