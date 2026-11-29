@@ -8,9 +8,7 @@
 
 ```bash
 # 1. 先安裝 Homebrew：https://brew.sh
-# 2. 告訴這台電腦它的 profile（work 或 personal）
-mkdir -p ~/.config/_configs && echo work > ~/.config/_configs/profile
-
+# 2. 第一次跑 install.sh 會問這台是 work（公司電腦）還是 personal（自己的電腦），記在 ~/.config/_configs/profile
 mkdir -p ~/Developer/personal
 git clone <repo-url> ~/Developer/personal/_configs
 cd ~/Developer/personal/_configs
@@ -147,7 +145,7 @@ $EDITOR ~/.config/_configs/local.zsh   # 加上：export MY_SERVICE_TOKEN="..."
 - 變數名稱自己取。Claude Code 在遠端 MCP 的 `url`／`headers` 裡會把常見名稱（`ANTHROPIC_API_KEY`、`NPM_TOKEN` 等）換成空字串。
 - **從 Dock／Spotlight 開的 app 不會載入 `~/.zshrc`**，看不到這些變數。請從終端機啟動 Claude Code（或 Claude Desktop），否則 token 會是空的。
 - `local.zsh` 是純文字（權限 600），已被 gitignore，也已列入 Claude 的 `permissions.deny`，Claude 讀不到它。
-- 另外每台電腦有自己的 `profile`、`Brewfile.local`、`mcp.local.json`，都放在同一個資料夾。
+- 另外每台電腦有自己的 `profile`、`Brewfile.local`、`mcp.local.json`、`claude-work.settings.json`（見「公司帳號」），都放在同一個資料夾。
 
 ## Agent 設定總覽
 
@@ -162,6 +160,16 @@ $EDITOR ~/.config/_configs/local.zsh   # 加上：export MY_SERVICE_TOKEN="..."
 | 設定 | `~/.claude/settings.json` | `agent-skills/settings.json`（symlink） |
 | Hooks | `~/.claude/hooks/` | `agent-skills/hooks/`（symlink） |
 | OAuth／登入狀態 | `~/.claude.json` | 留在各台電腦上 |
+
+### 公司帳號
+
+profile 是 `personal` 的電腦，`~/.claude`（桌面版與 `claude`）是個人帳號，公司帳號放在另一個設定資料夾 `~/.claude-work`，在終端機用 `claude-work` 開；這個終端機還沒載入公司金鑰的話，它會先自動跑 `bw-env work`。
+
+- `link-agent-config.sh` 把同一份全域規則、hooks、skills 連進 `~/.claude-work`；`sync-mcp-config.sh` 把同一組 MCP 寫進 `~/.claude-work/.claude.json`。
+- 公司專用的設定（工作用 plugin 的啟用與選項）不進 git，放在 `~/.config/_configs/claude-work.settings.json`。`claude-work` 每次啟動都把 `agent-skills/settings.json` 和它合成 `~/.claude-work/settings.json`，所以在公司 session 裡改的設定，下次啟動會被蓋掉：要留的寫進這個檔。
+- 第一次：先建好 `claude-work.settings.json`，再跑 `claude-work` 登入公司帳號，然後在裡面裝工作用的 plugin。
+
+profile 是 `work` 的電腦只有公司帳號，直接用 `~/.claude`，不需要 `claude-work`。那台的 `settings.json` 也連到這個公開 repo，所以公司專用的設定要另外處理，等設定那台電腦時再決定。
 
 ### 安全守衛
 

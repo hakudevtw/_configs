@@ -16,6 +16,12 @@ err() { echo -e "❌ ${RED}$*${RESET}" >&2; }
 CONFIGS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 AGENT_SKILLS_ROOT="$CONFIGS_ROOT/agent-skills"
 
+# Machine profile ("work" or "personal") from ~/.config/_configs/profile; empty when unset.
+machine_profile() { cat "$HOME/.config/_configs/profile" 2>/dev/null || true; }
+
+# On a personal machine the work account lives in its own config dir, opened with `claude-work` (configs/zshrc).
+CLAUDE_WORK_DIR="$HOME/.claude-work"
+
 # Create or refresh dest → src symlink.
 link_path() {
   local src=$1

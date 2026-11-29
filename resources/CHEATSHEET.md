@@ -12,13 +12,13 @@
 專案 B
 ```
 
-- **開工**：在要用的 space 按 `cmd-t` → 需要金鑰就先跑 `bw-env`（公司是 `bw-env work`）→ `claude`（或 `claude --resume` 接舊的）。每個新 tab、每個切出來的畫面都是新的 shell，金鑰要重新載入。
+- **開工**：在要用的 space 按 `cmd-t` → 個人專案 `claude`，公司專案 `claude-work`（會自動先跑 `bw-env work`）；接舊的加 `--resume`。每個新 tab、每個切出來的畫面都是新的 shell，金鑰要重新載入。
 - **tab 什麼時候開**：tab ＝ 同時進行的事。一個 space 通常一個 tab 就夠；要同時做另一件事、另外問問題才多開。跑 dev server、`git log`、測試監看用 `cmd-d` 在同一個 tab 切畫面。
 - **context 太高**：不用開新 tab，在同一個 tab `/clear`（或 `/exit` 再 `claude`）。最好在一個段落做完時清；中途要清，先請它把決定和下一步寫進檔案。狀態列的 `ctx` 超過一半左右就是好時機；不清的話會自動壓縮，但細節會變模糊。
 - **找誰在等我**：左下 Agents 的「Needs you」，或 `cmd-]` / `cmd-[` 逐一跳。
 - **收尾**：一件事做完就關 tab；分支合併後就關掉那個 worktree 的 space。
 - **關掉視窗或 herdr 更新**：終端機和 Claude 會繼續跑，打開就接回來。
-- **重開機、登出**：版面還在，但 Claude 停了。每個 tab 重新載入金鑰 → `claude --resume`，從清單選回原本的 session。
+- **重開機、登出**：版面還在，但 Claude 停了。每個 tab 跑 `claude --resume`（公司專案 `claude-work --resume`），從清單選回原本的 session。
 - **`--resume` 前先看 `pwd`**：在別的資料夾接回 session，space 會記錯資料夾。
 - **desktop 什麼時候用**：要內建瀏覽器預覽、開分支 session 或 artifact 時。同一個帳號可以兩邊混用，但同一個 session 不要兩邊同時開。
 
@@ -48,7 +48,7 @@
 | `ctrl-v` | 貼圖片進終端機 |
 | `ctrl-alt-shift-escape` | 改壞時救命：恢復預設版面與快捷鍵 |
 
-需要金鑰的專案：`cmd-t` 開 Terminal → `bw-env` → `claude`。從 + 選單直接開 Claude Code 不會帶金鑰。
+公司專案：`cmd-t` 開 Terminal → `claude-work`。從 + 選單直接開的 Claude Code 是個人帳號，也不會帶公司金鑰。
 
 ## Claude Code（終端機）
 
@@ -63,7 +63,7 @@
 | `ctrl-r` | 搜尋輸入歷史 |
 | `ctrl-c` 兩次 | 離開 |
 
-常用指令：`claude --resume`（接舊 session）、`claude auth status`（看登入哪個帳號）、`claude doctor`（安裝有問題時）。
+常用指令：`claude --resume`（接舊 session）、`claude auth status`（看登入哪個帳號）、`claude doctor`（安裝有問題時）。`claude` 是個人帳號，`claude-work` 是公司帳號（設定在 `~/.claude-work`），後面接的參數一樣。
 
 ## Ghostty（`configs/ghostty`）
 
@@ -81,6 +81,7 @@
 | `alt-c` | fzf 找資料夾並切過去 |
 | `z <關鍵字>` / `zi` | zoxide 跳到常去的資料夾 / 用清單選 |
 | `bw-env` / `bw-env work` | 從 Bitwarden 載入個人 / 公司金鑰（只在這個終端機） |
+| `claude-work` | 用公司帳號開 Claude Code（沒載入公司金鑰會先自動載入） |
 | `skill-add` / `skill-update` / `skill-list` | 管理 agent skills |
 
 ## 之後補

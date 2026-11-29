@@ -67,5 +67,18 @@ _zsh_plugin zsh-syntax-highlighting
 # bw-env: load personal secrets from the Bitwarden folder "env" into this session on demand
 [ -f "$_CONFIGS_ROOT/configs/bw-env.zsh" ] && source "$_CONFIGS_ROOT/configs/bw-env.zsh"
 
+# claude-work: Claude Code on the work account. `claude` and the desktop app use ~/.claude (personal).
+# ~/.claude-work (set up by scripts/link-agent-config.sh) links CLAUDE.md, hooks and skills back here. Its
+# settings.json is rebuilt on every start from the shared settings plus the machine overlay
+# ~/.config/_configs/claude-work.settings.json (the work plugin block, kept out of this repo).
+# Loads the work keys first (bw-env work) unless this terminal already has them.
+claude-work() {
+  local dir="$HOME/.claude-work" overlay="$HOME/.config/_configs/claude-work.settings.json"
+  [ -f "$overlay" ] || { echo "Missing $overlay (see README: 公司帳號)" >&2; return 1; }
+  [ "${BW_ENV_FOLDER:-}" = env-work ] || bw-env work || return 1
+  jq -s '.[0] * .[1]' "$_CONFIGS_ROOT/agent-skills/settings.json" "$overlay" > "$dir/settings.json" || return 1
+  CLAUDE_CONFIG_DIR="$dir" command claude "$@"
+}
+
 # Machine overlay (secrets, per-machine env) — not in git, see local.zsh.example
 [ -f "$HOME/.config/_configs/local.zsh" ] && source "$HOME/.config/_configs/local.zsh"

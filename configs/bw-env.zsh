@@ -41,5 +41,6 @@ bw-env() {
     echo "The '$folder' folder has no items with a password yet." >&2
     return 1
   fi
+  export BW_ENV_FOLDER="$folder"
   echo "Loaded: ${loaded[*]}"
 }
