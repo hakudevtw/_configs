@@ -15,16 +15,17 @@
 - **開工**：在要用的 space 按 `cmd-t` → 個人專案 `claude`，公司專案 `claude-work`（會自動先跑 `bw-env work`）；接舊的加 `--resume`。每個新 tab、每個切出來的畫面都是新的 shell，金鑰要重新載入。
 - **tab 什麼時候開**：tab ＝ 同時進行的事。一個 space 通常一個 tab 就夠；要同時做另一件事、另外問問題才多開。跑 dev server、`git log`、測試監看用 `cmd-d` 在同一個 tab 切畫面。
 - **context 太高**：不用開新 tab，在同一個 tab `/clear`（或 `/exit` 再 `claude`）。最好在一個段落做完時清；中途要清，先請它把決定和下一步寫進檔案。狀態列的 `ctx` 超過一半左右就是好時機；不清的話會自動壓縮，但細節會變模糊。
-- **找誰在等我**：左下 Agents 的「Needs you」，或 `cmd-]` / `cmd-[` 逐一跳。
+- **找誰在等我**：左側欄每個 agent 旁的狀態點，或 `cmd-]` / `cmd-[` 逐一跳；`cmd-k` 搜尋所有 space 和對話。
 - **收尾**：一件事做完就關 tab；分支合併後就關掉那個 worktree 的 space。
 - **關掉視窗或 herdr 更新**：終端機和 Claude 會繼續跑，打開就接回來。
 - **重開機、登出**：版面還在，但 Claude 停了。每個 tab 跑 `claude --resume`（公司專案 `claude-work --resume`），從清單選回原本的 session。
 - **`--resume` 前先看 `pwd`**：在別的資料夾接回 session，space 會記錯資料夾。
+- **看 git 和對話歷史**：右側面板（tab 列上的按鈕）有 Files、Changes、Graph（git 提交圖）、Timeline（這個 session 每一輪 prompt 的時間軸）。
 - **desktop 什麼時候用**：要內建瀏覽器預覽、開分支 session 或 artifact 時。同一個帳號可以兩邊混用，但同一個 session 不要兩邊同時開。
 
 ## herdr 桌面版快捷鍵（`~/.config/herdr-app/keys.json`）
 
-關掉視窗，終端機和 agent 會繼續跑。
+關掉視窗，終端機和 agent 會繼續跑。側欄、Graph、Timeline 來自第三方 mod（見 [TOOLS.md](TOOLS.md)），版面是 `main-graph`；`cmd-shift-l` 可切回原版面。
 
 | 鍵 | 作用 |
 |---|---|
@@ -33,14 +34,18 @@
 | `F2` / `shift-F2` | 替 tab / space 改名 |
 | `cmd-1`～`9` | 跳到第幾個 tab |
 | `ctrl-1`～`9` | 跳到第幾個 space |
+| `cmd-alt-]` / `cmd-alt-[` | 下一個 / 上一個 space |
+| `ctrl-tab` | 切換 tab（Over9k，最近用過的在前） |
 | `cmd-]` / `cmd-[` | 跳到下一個 / 上一個 agent |
 | `cmd-d` / `cmd-shift-d` | 往右 / 往下切畫面 |
 | `cmd-alt-方向鍵` | 在畫面之間移動 |
 | `cmd-alt-shift-方向鍵` | 交換畫面位置 |
 | `cmd-shift-enter` | 放大目前畫面（再按一次還原） |
-| `cmd-shift-w` | 關掉目前畫面 |
+| `cmd-shift-w` | 關掉目前 tab（Over9k） |
+| `cmd-shift-x` | 關掉目前畫面（Over9k） |
 | `cmd-b` | 收起 / 展開側欄 |
 | `cmd-p` | 快速切換 |
+| `cmd-k` | 搜尋 space 和對話（Over9k） |
 | `cmd-shift-p` | 指令面板（忘記快捷鍵時從這裡找） |
 | `cmd-shift-l` | 切換版面 |
 | `cmd-/` | 說明 |
