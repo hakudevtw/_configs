@@ -21,6 +21,7 @@
 - **重開機、登出**：版面還在，但 Claude 停了。每個 tab 跑 `claude --resume`（公司專案 `claude-work --resume`），從清單選回原本的 session。
 - **`--resume` 前先看 `pwd`**：在別的資料夾接回 session，space 會記錯資料夾。
 - **看 git 和對話歷史**：右側面板（tab 列上的按鈕）有 Files、Changes、Graph（git 提交圖）、Timeline（這個 session 每一輪 prompt 的時間軸）。
+- **Agents 只顯示專案 emoji**：space 名稱開頭是 emoji 時，Agents 每列只顯示那個 emoji 加 tab 標題，不顯示 space 全名。這是改內建的 agents mod，herdr 更新可能蓋回去；蓋回去了就跑 `patch -p1 -N -d ~/.config/herdr-app/mods < ~/Developer/personal/_configs/configs/herdr/agents-emoji.patch` 再重開 herdr。
 - **desktop 什麼時候用**：要內建瀏覽器預覽、開分支 session 或 artifact 時。同一個帳號可以兩邊混用，但同一個 session 不要兩邊同時開。
 
 ## herdr 桌面版快捷鍵（`~/.config/herdr-app/keys.json`）
