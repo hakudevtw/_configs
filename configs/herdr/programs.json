@@ -1,0 +1,5 @@
+{
+  "programs": {
+    "claude-work": { "name": "Claude (work)", "icon": "icons/claude.svg", "run": ["claude-work"] }
+  }
+}

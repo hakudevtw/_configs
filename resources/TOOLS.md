@@ -15,7 +15,7 @@
 | fzf                     | 模糊搜尋                            | `Ctrl-R` 搜歷史、`Ctrl-T` 選檔案、`Alt-C` 切換資料夾 | [repo](https://github.com/junegunn/fzf)                      |
 | zoxide                  | 會學習你常去資料夾的 `cd`                 | `z proj` 跳到最常用、名稱含 proj 的資料夾；`zi` 互動式選擇 | [repo](https://github.com/ajeetdsouza/zoxide)                |
 | herdr（選用，試用中）          | 在一個終端機裡管多個 coding agent，側欄標出誰在跑、誰在等你 | `herdr` 開啟；`herdr workspace create --cwd <資料夾> --label <名稱> --focus` 開一個任務的工作區；`herdr workspace list` | [文件](https://herdr.dev/docs/)                                  |
-| herdr 桌面版 mod（選用）       | Graph（git 提交圖）、Timeline（每輪 prompt 時間軸） | 裝在 `~/.config/herdr-app/mods/`；[git-graph](https://github.com/rabeeh-ta/herdr-git-graph)、[over9k](https://github.com/herunan/herdr-over9k) 只留 Timeline（`over9k-prompts`）。mod 無沙箱，裝前先讀原始碼 | [herdr.dev/mods](https://herdr.dev/mods) |
+| herdr 桌面版 mod（選用）       | Graph（git 提交圖） | 裝在 `~/.config/herdr-app/mods/`；[git-graph](https://github.com/rabeeh-ta/herdr-git-graph)，放在 `work` 版面的右側面板。[over9k](https://github.com/herunan/herdr-over9k) 的 Timeline（`over9k-prompts`）還裝著但不放進版面：它只讀 `~/.claude`，看不到 `claude-work` 的 session。over9k 的網頁預覽（`over9k-preview`）2026-12-10 試過後拿掉：畫面是 JPEG 截圖，字糊、體驗不佳。mod 無沙箱，裝前先讀原始碼 | [herdr.dev/mods](https://herdr.dev/mods) |
 
 ## Git 與 GitHub
 
