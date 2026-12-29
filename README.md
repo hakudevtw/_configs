@@ -67,6 +67,15 @@ echo "CLAUDE_CONFIG_DIR=$HOME/.claude-work"
 | Arguments | 刪掉 `--dangerously-skip-permissions` |
 | Permissions | 不要用 Full access，改用 Claude 自己的設定 |
 
+側欄（只影響顯示）：按 Projects 旁邊的篩選圖示，照下面設。沒列到的維持預設。
+
+| 位置 | 開 | 關 |
+|---|---|---|
+| Card display | Issues、PR/MR | Project name、Branch / folder path、Notes、Status、Model |
+| Card display → More | GitHub、Ports | Linear、Jira、Host、Automation、Orca CLI |
+| Filters | | 全部。**Hide CLI-created 不要開**，票是用指令開的，會被藏起來 |
+| Customize sidebar | Projects | Bots、Threads |
+
 再按 Projects 旁邊的 **+**，把公司的 repo 一個一個加進來。沒加的 repo，它的票在看板上看不到。
 
 ### 4. 確認
