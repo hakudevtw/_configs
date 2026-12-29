@@ -89,7 +89,7 @@ bw-env
 
 公司用的金鑰放 `env-work`，用 `bw-env work` 載入，個人的終端機就不會帶著公司金鑰。
 
-它會把資料夾載入**目前這個終端機**，只印名稱不印值，關掉視窗就消失，不寫入任何檔案。實作在 [configs/bw-env.zsh](../configs/bw-env.zsh)。想讓 Claude Code 看到，先在同一個終端機跑 `bw-env`，再從那裡啟動它。
+它會把資料夾載入**目前這個終端機**，只印名稱不印值，關掉視窗就消失，不寫入任何檔案，只在 macOS 鑰匙圈留一份加密的副本。實作在 [configs/bw-env.zsh](../configs/bw-env.zsh)。想讓個人的 Claude Code 看到，先在同一個終端機跑 `bw-env`，再從那裡啟動它；公司帳號的會自己從鑰匙圈讀。`env-work` 裡另外有一則安全筆記 `claude-work.settings.json`，是公司帳號的 Claude 設定，由 `scripts/setup-work-account.sh --save` 存進來，不要手動改名。
 
 ## 後續策略
 

@@ -2,25 +2,103 @@
 
 個人 dotfiles 與 AI agent 設定，用來在新的 Mac（公司、個人）上快速還原同一套環境。
 
-## 快速開始
+## 換電腦或重跑：照這裡做
 
-新電腦或已經在用的電腦都一樣，先裝好 [Homebrew](https://brew.sh)：
+新電腦、已經在用的電腦、重跑，步驟都一樣。**裝過的會略過，跑幾次都可以**；原本就在的設定檔不會被刪，會先移到 `~/.config/_configs/backup/`。
+
+### 0. 在原本的電腦（公司設定有改過才需要）
+
+```bash
+~/Developer/personal/_configs/scripts/setup-work-account.sh --save
+```
+
+把公司專用的 Claude 設定存進 Bitwarden，另一台才拿得到。看到 `Saved the work settings` 就完成。
+
+### 1. 在這台電腦：下載並安裝
+
+先裝好 [Homebrew](https://brew.sh)，再打開終端機（用 Ghostty 或內建的「終端機」，**不要在 Claude 裡跑**，中間要輸入密碼）。
+
+第一次：
 
 ```bash
 mkdir -p ~/Developer/personal
-git clone <repo-url> ~/Developer/personal/_configs   # 已經有了就改跑：git -C ~/Developer/personal/_configs pull --rebase --autostash
-cd ~/Developer/personal/_configs
-./install.sh
+git clone https://github.com/hakudevtw/_configs.git ~/Developer/personal/_configs
+cd ~/Developer/personal/_configs && ./install.sh
 ```
 
-- **可以重跑**：裝過的略過；原本就在的設定檔不會被刪，會先移到 `~/.config/_configs/backup/`；某一步失敗不會擋住後面。
-- 第一次會問這台是 work（公司電腦）還是 personal（自己的電腦），只決定裝哪些 app，記在 `~/.config/_configs/profile`。
-- 中間會要你登入 GitHub、輸入 Bitwarden 主密碼（已經登入就不會問）。
-- 最後會列出還缺什麼、要跑哪個指令。之後想再看：`./scripts/check-setup.sh`。
+已經有這個 repo：
 
-接著照 [手動安裝](#手動安裝)、[登入與 Token 清單](#登入與-token-清單)、[機密與每台電腦的差異](#機密與每台電腦的差異) 完成剩下的部分。
+```bash
+cd ~/Developer/personal/_configs && git pull --rebase --autostash && ./install.sh
+```
 
-`install.sh` 只是依序執行 `scripts/` 裡的腳本。只想更新某一塊時，直接單獨執行對應的腳本。
+過程中會問：
+
+| 問什麼 | 怎麼回答 |
+|---|---|
+| `Which machine is this?`（只問第一次） | 公司電腦打 `work`，自己的電腦打 `personal`。只影響裝哪些 app |
+| 電腦密碼 | Homebrew 裝 app 用的 |
+| GitHub 登入 | 選 GitHub.com → HTTPS → 用瀏覽器登入 |
+| Bitwarden 帳號、主密碼 | 用來拿公司金鑰和公司設定 |
+
+### 2. 登入公司的 Claude
+
+**開一個新的終端機視窗**，執行：
+
+```bash
+CLAUDE_CONFIG_DIR="$HOME/.claude-work" claude auth login
+```
+
+瀏覽器打開後選**公司**帳號。個人帳號在 Claude app 登入。
+
+### 3. 設定 Orca（每台一次，只能手動）
+
+先印出要貼的那一行：
+
+```bash
+echo "CLAUDE_CONFIG_DIR=$HOME/.claude-work"
+```
+
+在 Orca 按 `⌘ ,` → **Agents** → 展開 **Claude**：
+
+| 欄位 | 改成 |
+|---|---|
+| Environment | 貼上剛才印出的那一行，前面不能有空格 |
+| Arguments | 刪掉 `--dangerously-skip-permissions` |
+| Permissions | 不要用 Full access，改用 Claude 自己的設定 |
+
+再按 Projects 旁邊的 **+**，把公司的 repo 一個一個加進來。沒加的 repo，它的票在看板上看不到。
+
+### 4. 確認
+
+```bash
+~/Developer/personal/_configs/scripts/check-setup.sh
+```
+
+每一項都是 ✅ 就完成了；⚠️ 的那行，`→` 後面就是要跑的指令。最後在 Orca 開一個新的 chat，打 `/ipc:`，有跳出指令就是公司帳號設好了。
+
+### 之後平常怎麼用
+
+| 要做什麼 | 怎麼做 |
+|---|---|
+| 公司的事 | Orca 開 chat；在終端機就打 `claude-work` |
+| 個人的事 | Claude app；在終端機就打 `claude` |
+| 公司金鑰換了 | `bw-env --forget work && bw-env work` |
+| 改了 `agent-skills/settings.json` | `claude-work-sync` |
+| 改了公司設定 `~/.config/_configs/claude-work.settings.json` | `claude-work-sync`，再做一次步驟 0 |
+| 另一台要拿新的公司設定 | 在那台 `rm ~/.config/_configs/claude-work.settings.json`，再跑 `./install.sh` |
+| 看還缺什麼 | `./scripts/check-setup.sh` |
+
+### 給 Claude：使用者請你幫忙設定這台電腦時
+
+- 先跑 `./scripts/check-setup.sh`（只檢查，不會改東西），再照它列出的 ⚠️ 項目，用上面的步驟帶使用者做。
+- **請使用者自己在終端機跑**：`install.sh`、`setup-work-account.sh`、`bw-env`、`gh auth login`、`claude auth login`。它們會問密碼或開瀏覽器，在你的工具裡跑會略過或失敗。不要請使用者把密碼或金鑰貼給你，也不要印出金鑰的值。
+- Orca 的設定你改不到，請使用者照步驟 3 手動填。
+- `install.sh` 最後寫 `Failed: <腳本>` 時，看那個腳本的錯誤，修好再請使用者重跑整個 `./install.sh`。
+- `agent-skills/settings.json` 如果只多了 Orca 的 hook（內容有 `ORCA_`）或 `theme` 變成 `custom:orca`，那是 Orca 自己改的，不是使用者改的；`theme` 要改回 `dark`。
+- 這個 repo 是公開的：公司的設定、網址、金鑰都不能寫進來。
+
+其他要手動裝或登入的東西：[手動安裝](#手動安裝)、[登入與 Token 清單](#登入與-token-清單)。`install.sh` 只是依序執行 `scripts/` 裡的腳本，只想更新某一塊時可以單獨跑。
 
 ## 目錄結構
 
@@ -48,11 +126,13 @@ _configs/
 
 | 腳本 | 功能 |
 |------|------|
-| `install.sh` | 依序執行下面所有腳本 |
+| `install.sh` | 依序執行安裝與連結的腳本 |
 | `scripts/brew-install.sh` | 依這台電腦的 profile 安裝 Brewfile 裡的 app 與工具（`--dry-run` 先預覽） |
 | `scripts/brew-check.sh` | 列出 Brewfile 標記為「已被取代／不要了」但還裝著的東西；加 `--apply` 會一項一項問你要不要刪 |
 | `scripts/install-shell.sh` | Oh My Zsh |
 | `scripts/install-claude-code.sh` | Claude Code（官方原生安裝程式） |
+| `scripts/install-extensions.sh` | Cursor 擴充套件（清單在 `configs/cursor-extensions.txt`） |
+| `scripts/macos-defaults.sh` | macOS 系統設定（`--dry-run` 先預覽；手動的部分見 `resources/SYSTEM_SETTINGS.md`） |
 | `scripts/lazygit-sandbox.sh` | 建立練習 lazygit 用的 repo（分支、squash、cherry-pick、會衝突的 rebase） |
 | `scripts/raycast/download-video.sh` | Raycast Script Command：用 yt-dlp 下載影片（4K 以內最佳畫質），見 `resources/TOOLS.md` |
 | `scripts/link-terminal-config.sh` | Shell（zsh、starship、mise）、git（delta）、終端機（Ghostty）、IINA 快捷鍵、Zed |
@@ -78,21 +158,18 @@ Brewfile 的某一行可以加上 `| replaces: 舊工具`。新工具裝好之�
 
 每個工具怎麼用：[resources/TOOLS.md](resources/TOOLS.md)。
 
-## 整頓一台已經在用的電腦（例如家裡那台）
+## 清掉舊工具（選用）
 
-照順序做，每一步確認沒問題再往下，**舊工具最後才刪**：
+`install.sh` 不會刪任何 app。照上面跑完、確認新的都能用之後，想清掉被取代的舊工具才做：
 
-1. `cd ~/Developer/personal/_configs && git pull`，然後 `mkdir -p ~/.config/_configs && echo personal > ~/.config/_configs/profile`。
-2. 用 **Ghostty** 操作（不要用 Claude 裡的終端機）。先到「系統設定 → 隱私權與安全性 → App 管理」把 **Ghostty 打開**，Homebrew 才能接手你手動裝過的 app。
-3. `./scripts/brew-install.sh --dry-run` 預覽會裝什麼，確認後 `./scripts/brew-install.sh`。過程會要系統密碼；有失敗的項目，再跑一次就會補裝。
-4. `./scripts/link-terminal-config.sh`（或整套 `./install.sh`），連結 zsh、starship、mise、git 設定。
-5. 開一個**全新的終端機分頁**驗證：提示符、`node -v`、`Ctrl-R`（按住 control 再按 R）、灰色建議。
-6. `./scripts/brew-check.sh` 看哪些舊工具可以刪，確定後 `./scripts/brew-check.sh --apply`，它會一項一項問你：app 丟進垃圾桶（可還原），資料夾是永久刪除。
-7. 以下幾項要你自己先確認再刪：
-   - **Docker Desktop**：裡面如果有要留的容器或資料庫，先 `orb docker migrate`。`--apply` 刪它時要你輸入一句確認文字。
+1. `./scripts/brew-check.sh` 列出可以刪的，不會動手。
+2. `./scripts/brew-check.sh --apply` 會一項一項問你：app 丟進垃圾桶（可還原），資料夾是**永久刪除**。root 擁有的殘留會問你要不要用 `sudo` 刪。
+3. 這幾項先確認再刪：
+   - **Docker Desktop**：裡面如果有要留的容器或資料庫，先 `orb docker migrate`。刪它時要你輸入一句確認文字。
    - **Yaak**：請求先匯入 Bruno。
    - **Arc**：書籤和空間在 `~/Library/Application Support/Arc`，刪 app 不會清掉它。
-8. 如果還剩 root 擁有的殘留（以前用 `sudo npm install -g` 裝的），`--apply` 會問你要不要用 `sudo` 刪。
+
+Homebrew 沒辦法接手你手動裝過的 app 時：到「系統設定 → 隱私權與安全性 → App 管理」打開你用的終端機，再重跑。安裝前想先看會裝什麼：`./scripts/brew-install.sh --dry-run`。
 
 ## 手動安裝
 
@@ -114,7 +191,8 @@ Brewfile 的某一行可以加上 `| replaces: 舊工具`。新工具裝好之�
 | GitHub（`gh`） | `gh auth login`，選 GitHub.com、HTTPS、用瀏覽器登入 | macOS 鑰匙圈 |
 | Figma MCP | 在 Claude Code 輸入 `/mcp`，選 figma 後授權（OAuth，瀏覽器登入） | 由 Claude Code 保管 |
 | Figma 桌面 app | 登入 Figma 帳號 | app 自己 |
-| Claude Code／Claude 桌面 app | 第一次執行時登入 | Claude 自己 |
+| Claude（個人） | Claude app 或 `claude`，第一次執行時登入個人帳號 | Claude 自己 |
+| Claude（公司） | 見最上面的步驟 2；Orca 用同一份登入 | Claude 自己 |
 | Bitwarden | 桌面 app 登入；命令列 `bw login`，`bw unlock` 會給一個暫時的 session key | app／暫時 |
 | 其他 app | Raycast、Cursor、Notion、Notion Calendar、Slack、Linear、NordVPN、Discord、LINE、Chrome 同步、App Store | 各 app 自己 |
 
@@ -122,16 +200,16 @@ Brewfile 的某一行可以加上 `| replaces: 舊工具`。新工具裝好之�
 
 ### B. 兩台共用的個人金鑰（放 Bitwarden，用的時候才拿）
 
-**目前 repo 裡沒有任何設定需要。** 之後有金鑰（例如 API key）要給指令或 MCP 用，就走這個做法，電腦上不留明文檔：
+個人的放 `env`（目前沒有任何設定需要），公司的放 `env-work`（ipc plugin 要用）。有新的金鑰（例如 API key）要給指令或 MCP 用，就走這個做法，電腦上不留明文檔：
 
-1. 在 Bitwarden 建一個資料夾，名稱叫 `env`（App 或網頁版都可以）。
+1. 在 Bitwarden 建一個資料夾，名稱叫 `env`（公司的叫 `env-work`；App 或網頁版都可以）。
 2. 每個金鑰新增一個「登入」項目：**項目名稱 = 環境變數名稱**（例如 `MY_SERVICE_TOKEN`），**密碼欄 = 值**。
-3. 在終端機輸入 `bw-env`。第一次會要你登入；之後只有跑過 `bw lock`（或 `bw logout`）才要再輸入主密碼，解鎖的 session key 存在 macOS 鑰匙圈（`bw-env`），新的終端機會直接用它。它會把 `env` 資料夾裡的金鑰載入**目前這個終端機視窗**，只印出名稱，不印出值。值不寫進任何檔案，只在鑰匙圈留一份加密的副本（`bw-env-env`，公司的是 `bw-env-env-work`），新的終端機從這裡讀，不到 0.1 秒；讀完會在背景跟 Bitwarden 同步，所以在 Bitwarden 改的值下一次載入就生效。不想留副本就跑 `bw-env --forget`（公司的加 `work`）。
+3. 在終端機輸入 `bw-env`（公司的是 `bw-env work`）。第一次會要你登入；之後只有跑過 `bw lock`（或 `bw logout`）才要再輸入主密碼，解鎖的 session key 存在 macOS 鑰匙圈（`bw-env`），新的終端機會直接用它。它會把 `env` 資料夾裡的金鑰載入**目前這個終端機視窗**，只印出名稱，不印出值。值不寫進任何檔案，只在鑰匙圈留一份加密的副本（`bw-env-env`，公司的是 `bw-env-env-work`），新的終端機從這裡讀，不到 0.1 秒；讀完會在背景跟 Bitwarden 同步，所以在 Bitwarden 改的值下一次載入就生效。不想留副本就跑 `bw-env --forget`（公司的加 `work`）。
 
 - 兩台電腦（家裡、公司）都從同一個保險庫取，所以在 Bitwarden 改一次就好。
-- `bw-env` 只管「你個人」到處都要用的金鑰，**不碰專案自己的 `.env`**（那由各專案管理）。
-- 只有公司用的機密（例如公司私有 npm registry 的 token）不要放個人保險庫，請依公司規定處理，放 `~/.npmrc`，不進 repo。
-- 要讓 Claude Code 看到這些變數，請先在同一個終端機跑 `bw-env`，再從那個終端機啟動 Claude Code。
+- `bw-env` 只管到處都要用的金鑰，**不碰專案自己的 `.env`**（那由各專案管理）。
+- 公司私有 npm registry 的 token 不放 Bitwarden，依公司規定放 `~/.npmrc`，不進 repo。
+- 要讓 Claude Code 看到：個人的先在同一個終端機跑 `bw-env`，再從那裡開 `claude`；公司的不用做任何事，公司帳號的 Claude（Orca 或 `claude-work`）啟動時會自己從鑰匙圈讀。
 - 做法在 [configs/bw-env.zsh](configs/bw-env.zsh)，由 `zshrc` 載入。
 - 保險庫的資料夾、命名與欄位規則：[resources/BITWARDEN.md](resources/BITWARDEN.md)。
 
@@ -149,13 +227,13 @@ $EDITOR ~/.config/_configs/local.zsh   # 加上：export MY_SERVICE_TOKEN="..."
 - `~/.zshrc` 最後會載入 `local.zsh`，所以每個新終端機都有這些變數。
 - 設定檔只寫變數**名稱**（例如 MCP 設定裡的 `${MY_SERVICE_TOKEN}`），絕不寫值。
 - 變數名稱自己取。Claude Code 在遠端 MCP 的 `url`／`headers` 裡會把常見名稱（`ANTHROPIC_API_KEY`、`NPM_TOKEN` 等）換成空字串。
-- **從 Dock／Spotlight 開的 app 不會載入 `~/.zshrc`**，看不到這些變數。請從終端機啟動 Claude Code（或 Claude Desktop），否則 token 會是空的。
+- **從 Dock／Spotlight 開的 app 不會載入 `~/.zshrc`**，看不到這些變數。要用到 `local.zsh` 的值時，從終端機啟動 Claude Code（或 Claude Desktop），否則會是空的。
 - `local.zsh` 是純文字（權限 600），已被 gitignore，也已列入 Claude 的 `permissions.deny`，Claude 讀不到它。
 - 另外每台電腦有自己的 `profile`、`Brewfile.local`、`mcp.local.json`、`claude-work.settings.json`（見「公司帳號」），都放在同一個資料夾。
 
 ## Agent 設定總覽
 
-這個 repo 只針對 Claude Code（以及 MCP 用的 Claude Desktop）。
+這個 repo 只針對 Claude Code（終端機、Orca 裡的都是）以及 Claude Desktop 的 MCP。
 
 | 設定 | Claude 的位置 | 在這個 repo |
 |------|--------------|------------|
@@ -174,9 +252,8 @@ $EDITOR ~/.config/_configs/local.zsh   # 加上：export MY_SERVICE_TOKEN="..."
 - `link-agent-config.sh` 把同一份全域規則、hooks、skills 連進 `~/.claude-work`；`sync-mcp-config.sh` 把同一組 MCP 寫進 `~/.claude-work/.claude.json`。
 - 公司專用的設定（工作用 plugin 的啟用與選項）不進 git，放在 `~/.config/_configs/claude-work.settings.json`。`claude-work-sync` 把 `agent-skills/settings.json` 和它合成 `~/.claude-work/settings.json`（同名設定以它為準，hooks 兩邊都留）；改了其中一個就跑一次，`claude-work` 啟動時也會自己跑。在公司 session 裡改的設定，下次合成會被蓋掉：要留的寫進這個檔。
 - 不經過 `claude-work` 也能用（例如 Orca）：把環境變數 `CLAUDE_CONFIG_DIR` 設成 `echo "$HOME/.claude-work"` 印出的完整路徑，前面不能有空格。金鑰由 `claude-work.settings.json` 裡的 `SessionStart` hook 從 Keychain 讀；金鑰換了就跑 `bw-env --forget work && bw-env work`。
-- 換電腦：`setup-work-account.sh`（`install.sh` 會跑）從 Bitwarden 拿金鑰和這個檔、裝好 plugin；然後登入一次公司帳號（`claude-work` 或 `check-setup.sh` 印的指令）。
-- 這個檔改了就跑 `scripts/setup-work-account.sh --save` 存回 Bitwarden（`env-work` 裡的安全筆記 `claude-work.settings.json`）；別台要用新的，先刪掉那台的檔再跑 `setup-work-account.sh`。家目錄的路徑寫成 `$HOME/…`，使用者名稱不同也能用。
-- Orca 的設定不會跟著走，每台要填一次，內容看 `check-setup.sh` 的最後一段。
+- `setup-work-account.sh`（`install.sh` 會跑）從 Bitwarden 拿金鑰和這個檔（`env-work` 資料夾裡的安全筆記 `claude-work.settings.json`），再裝好 plugin。家目錄的路徑寫成 `$HOME/…`，使用者名稱不同也能用。
+- 換電腦、改了設定要跑什麼：見最上面的「換電腦或重跑」。
 
 ### 安全守衛
 
