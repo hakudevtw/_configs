@@ -49,6 +49,7 @@ brew "mise"                     # 執行環境版本管理，依 repo 自動切�
 # --- 編輯器與 AI ---
 cask "cursor"                   # 主要編輯器，外掛清單見 configs/cursor-extensions.txt | replaces: visual-studio-code
 cask "claude"                   # Claude 桌面 app（Claude Code 本體：scripts/install-claude-code.sh）
+cask "stablyai/orca/orca"       # 同時管多個 coding agent 的桌面 app，公司的票在這裡做（Homebrew 官方的 orca 是另一個軟體）
 cask "cursor-cli"               # Cursor 的命令列 agent（指令 cursor-agent）| replaces: path:~/.local/bin/cursor-agent
 cask "orbstack"                 # 很快的 Docker 與 Linux 虛擬機 | replaces: docker-desktop app:Docker
 

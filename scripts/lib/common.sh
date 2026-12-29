@@ -19,10 +19,20 @@ AGENT_SKILLS_ROOT="$CONFIGS_ROOT/agent-skills"
 # Machine profile ("work" or "personal") from ~/.config/_configs/profile; empty when unset.
 machine_profile() { cat "$HOME/.config/_configs/profile" 2>/dev/null || true; }
 
-# On a personal machine the work account lives in its own config dir, opened with `claude-work` (configs/zshrc).
+# The work account lives in its own config dir on every machine; ~/.claude is the personal account.
 CLAUDE_WORK_DIR="$HOME/.claude-work"
 
-# Create or refresh dest → src symlink.
+# Move a real file or folder out of the way before a link takes its place.
+BACKUP_DIR="$HOME/.config/_configs/backup/$(date +%Y%m%d-%H%M%S)"
+back_up() {
+  local path=$1
+  local to="$BACKUP_DIR/${path#"$HOME"/}"
+  mkdir -p "$(dirname "$to")"
+  mv "$path" "$to"
+  warn "Kept the old $path in $to"
+}
+
+# Create or refresh dest → src symlink. A real file already at dest is backed up first.
 link_path() {
   local src=$1
   local dest=$2
@@ -37,6 +47,10 @@ link_path() {
   if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
     ok "Already linked $dest → $src"
     return 0
+  fi
+
+  if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+    back_up "$dest"
   fi
 
   ln -sfn "$src" "$dest"
@@ -106,7 +120,7 @@ link_skills_to() {
       target="$dest/$name"
 
       if [ -e "$target" ] && [ ! -L "$target" ]; then
-        rm -rf "$target"
+        back_up "$target"
       fi
 
       ln -sfn "$src" "$target"

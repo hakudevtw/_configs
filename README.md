@@ -4,16 +4,19 @@
 
 ## 快速開始
 
-新電腦：
+新電腦或已經在用的電腦都一樣，先裝好 [Homebrew](https://brew.sh)：
 
 ```bash
-# 1. 先安裝 Homebrew：https://brew.sh
-# 2. 第一次跑 install.sh 會問這台是 work（公司電腦）還是 personal（自己的電腦），記在 ~/.config/_configs/profile
 mkdir -p ~/Developer/personal
-git clone <repo-url> ~/Developer/personal/_configs
+git clone <repo-url> ~/Developer/personal/_configs   # 已經有了就改跑：git -C ~/Developer/personal/_configs pull --rebase --autostash
 cd ~/Developer/personal/_configs
 ./install.sh
 ```
+
+- **可以重跑**：裝過的略過；原本就在的設定檔不會被刪，會先移到 `~/.config/_configs/backup/`；某一步失敗不會擋住後面。
+- 第一次會問這台是 work（公司電腦）還是 personal（自己的電腦），只決定裝哪些 app，記在 `~/.config/_configs/profile`。
+- 中間會要你登入 GitHub、輸入 Bitwarden 主密碼（已經登入就不會問）。
+- 最後會列出還缺什麼、要跑哪個指令。之後想再看：`./scripts/check-setup.sh`。
 
 接著照 [手動安裝](#手動安裝)、[登入與 Token 清單](#登入與-token-清單)、[機密與每台電腦的差異](#機密與每台電腦的差異) 完成剩下的部分。
 
@@ -54,6 +57,9 @@ _configs/
 | `scripts/raycast/download-video.sh` | Raycast Script Command：用 yt-dlp 下載影片（4K 以內最佳畫質），見 `resources/TOOLS.md` |
 | `scripts/link-terminal-config.sh` | Shell（zsh、starship、mise）、git（delta）、終端機（Ghostty）、IINA 快捷鍵、Zed |
 | `scripts/link-agent-config.sh` | Claude Code：全域規則、MCP、設定、hooks、skills |
+| `scripts/setup-work-account.sh` | 公司帳號的金鑰、設定、plugin（見「公司帳號」） |
+| `scripts/sync-work-settings.sh` | 重新合成公司帳號的 `settings.json`（alias：`claude-work-sync`） |
+| `scripts/check-setup.sh` | 列出這台還缺什麼，不會改任何東西 |
 | `scripts/skill-add.sh`・`skill-update.sh`・`list-skills.sh` | 管理社群 skills（alias：`skill-add`、`skill-update`、`skill-list`） |
 
 ## App 與命令列工具（Homebrew）
@@ -163,14 +169,14 @@ $EDITOR ~/.config/_configs/local.zsh   # 加上：export MY_SERVICE_TOKEN="..."
 
 ### 公司帳號
 
-profile 是 `personal` 的電腦，`~/.claude`（桌面版與 `claude`）是個人帳號，公司帳號放在另一個設定資料夾 `~/.claude-work`，在終端機用 `claude-work` 開；這個終端機還沒載入公司金鑰的話，它會先自動跑 `bw-env work`。
+每台電腦都一樣：`~/.claude`（桌面版與 `claude`）是個人帳號，公司帳號放在另一個設定資料夾 `~/.claude-work`，在終端機用 `claude-work` 開；這個終端機還沒載入公司金鑰的話，它會先自動跑 `bw-env work`。
 
 - `link-agent-config.sh` 把同一份全域規則、hooks、skills 連進 `~/.claude-work`；`sync-mcp-config.sh` 把同一組 MCP 寫進 `~/.claude-work/.claude.json`。
 - 公司專用的設定（工作用 plugin 的啟用與選項）不進 git，放在 `~/.config/_configs/claude-work.settings.json`。`claude-work-sync` 把 `agent-skills/settings.json` 和它合成 `~/.claude-work/settings.json`（同名設定以它為準，hooks 兩邊都留）；改了其中一個就跑一次，`claude-work` 啟動時也會自己跑。在公司 session 裡改的設定，下次合成會被蓋掉：要留的寫進這個檔。
 - 不經過 `claude-work` 也能用（例如 Orca）：把環境變數 `CLAUDE_CONFIG_DIR` 設成 `echo "$HOME/.claude-work"` 印出的完整路徑，前面不能有空格。金鑰由 `claude-work.settings.json` 裡的 `SessionStart` hook 從 Keychain 讀；金鑰換了就跑 `bw-env --forget work && bw-env work`。
-- 第一次：先建好 `claude-work.settings.json`，再跑 `claude-work` 登入公司帳號，然後在裡面裝工作用的 plugin。
-
-profile 是 `work` 的電腦只有公司帳號，直接用 `~/.claude`，不需要 `claude-work`。那台的 `settings.json` 也連到這個公開 repo，所以公司專用的設定要另外處理，等設定那台電腦時再決定。
+- 換電腦：`setup-work-account.sh`（`install.sh` 會跑）從 Bitwarden 拿金鑰和這個檔、裝好 plugin；然後登入一次公司帳號（`claude-work` 或 `check-setup.sh` 印的指令）。
+- 這個檔改了就跑 `scripts/setup-work-account.sh --save` 存回 Bitwarden（`env-work` 裡的安全筆記 `claude-work.settings.json`）；別台要用新的，先刪掉那台的檔再跑 `setup-work-account.sh`。家目錄的路徑寫成 `$HOME/…`，使用者名稱不同也能用。
+- Orca 的設定不會跟著走，每台要填一次，內容看 `check-setup.sh` 的最後一段。
 
 ### 安全守衛
 

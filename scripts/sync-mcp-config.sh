@@ -4,7 +4,7 @@
 # Sources (later wins on name clash):
 #   agent-skills/mcp.json                  base config, in git
 #   ~/.config/_configs/mcp.local.json      machine overlay, not in git (optional)
-# On a personal machine, ~/.claude-work/.claude.json (the work account) gets the same servers.
+# ~/.claude-work/.claude.json (the work account) gets the same servers.
 #
 # Merges into top-level mcpServers: servers listed above are added or updated,
 # any other server already in the targets is left untouched. Removing a server
@@ -33,9 +33,7 @@ fi
 info "Syncing MCP from $MCP_SOURCE"
 [ -f "$MCP_LOCAL" ] && info "Including machine overlay $MCP_LOCAL"
 
-# On a personal machine the work account (~/.claude-work) gets the same servers.
-WORK_CLAUDE_JSON=""
-[ "$(machine_profile)" = personal ] && WORK_CLAUDE_JSON="$CLAUDE_WORK_DIR/.claude.json"
+WORK_CLAUDE_JSON="$CLAUDE_WORK_DIR/.claude.json"
 
 python3 - "$MCP_SOURCE" "$MCP_LOCAL" "$CLAUDE_JSON" "$DESKTOP_CONFIG" "$WORK_CLAUDE_JSON" <<'PY'
 import json
@@ -95,8 +93,7 @@ servers = normalize_servers(servers)
 print(f"servers: {', '.join(sorted(servers)) if servers else '(none)'}")
 
 merge_into(claude_path, servers)
-if sys.argv[5]:
-    merge_into(Path(sys.argv[5]), servers)
+merge_into(Path(sys.argv[5]), servers)
 # Claude Desktop only accepts local (command) servers; remote ones are added as connectors
 desktop_servers = {n: c for n, c in servers.items() if "command" in c}
 merge_into(desktop_path, desktop_servers, drop=set(servers) - set(desktop_servers))
