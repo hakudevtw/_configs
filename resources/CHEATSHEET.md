@@ -88,6 +88,7 @@
 | `z <關鍵字>` / `zi` | zoxide 跳到常去的資料夾 / 用清單選 |
 | `bw-env` / `bw-env work` | 從 Bitwarden 載入個人 / 公司金鑰（只在這個終端機） |
 | `claude-work` | 用公司帳號開 Claude Code（沒載入公司金鑰會先自動載入） |
+| `claude-work-sync` | 改了共用或公司專用的 Claude 設定後，重新合成公司帳號的設定 |
 | `skill-add` / `skill-update` / `skill-list` | 管理 agent skills |
 
 ## 之後補

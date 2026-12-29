@@ -48,15 +48,18 @@ link_skills_to "$DEST_CLAUDE" "$AGENT_SKILLS_ROOT" "$COMMUNITY_SKILLS" "$CUSTOM_
 prune_dangling_links "$DEST_CLAUDE" "$AGENT_SKILLS_ROOT"
 
 # --- Work account (personal machine only) ---
-# Shares the rules, hooks and skills. Its settings.json is rebuilt by `claude-work` on every start.
+# Shares the rules, hooks and skills. Its settings.json is built by sync-work-settings.sh.
 
 if [ "$(machine_profile)" = personal ]; then
   info "Work account config → $CLAUDE_WORK_DIR"
   link_path "$AGENT_SKILLS_ROOT/AGENTS.md" "$CLAUDE_WORK_DIR/CLAUDE.md"
   link_path "$AGENT_SKILLS_ROOT/hooks" "$CLAUDE_WORK_DIR/hooks"
   link_path "$DEST_CLAUDE" "$CLAUDE_WORK_DIR/skills"
-  [ -f "$HOME/.config/_configs/claude-work.settings.json" ] \
-    || warn "No ~/.config/_configs/claude-work.settings.json yet: claude-work needs it (README: 公司帳號)"
+  if [ -f "$HOME/.config/_configs/claude-work.settings.json" ]; then
+    "$SCRIPT_DIR/sync-work-settings.sh"
+  else
+    warn "No ~/.config/_configs/claude-work.settings.json yet: the work account needs it (README: 公司帳號)"
+  fi
 fi
 
 echo

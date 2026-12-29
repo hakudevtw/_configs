@@ -166,7 +166,8 @@ $EDITOR ~/.config/_configs/local.zsh   # 加上：export MY_SERVICE_TOKEN="..."
 profile 是 `personal` 的電腦，`~/.claude`（桌面版與 `claude`）是個人帳號，公司帳號放在另一個設定資料夾 `~/.claude-work`，在終端機用 `claude-work` 開；這個終端機還沒載入公司金鑰的話，它會先自動跑 `bw-env work`。
 
 - `link-agent-config.sh` 把同一份全域規則、hooks、skills 連進 `~/.claude-work`；`sync-mcp-config.sh` 把同一組 MCP 寫進 `~/.claude-work/.claude.json`。
-- 公司專用的設定（工作用 plugin 的啟用與選項）不進 git，放在 `~/.config/_configs/claude-work.settings.json`。`claude-work` 每次啟動都把 `agent-skills/settings.json` 和它合成 `~/.claude-work/settings.json`，所以在公司 session 裡改的設定，下次啟動會被蓋掉：要留的寫進這個檔。
+- 公司專用的設定（工作用 plugin 的啟用與選項）不進 git，放在 `~/.config/_configs/claude-work.settings.json`。`claude-work-sync` 把 `agent-skills/settings.json` 和它合成 `~/.claude-work/settings.json`（同名設定以它為準，hooks 兩邊都留）；改了其中一個就跑一次，`claude-work` 啟動時也會自己跑。在公司 session 裡改的設定，下次合成會被蓋掉：要留的寫進這個檔。
+- 不經過 `claude-work` 也能用（例如 Orca）：把環境變數 `CLAUDE_CONFIG_DIR` 設成 `echo "$HOME/.claude-work"` 印出的完整路徑，前面不能有空格。金鑰由 `claude-work.settings.json` 裡的 `SessionStart` hook 從 Keychain 讀；金鑰換了就跑 `bw-env --forget work && bw-env work`。
 - 第一次：先建好 `claude-work.settings.json`，再跑 `claude-work` 登入公司帳號，然後在裡面裝工作用的 plugin。
 
 profile 是 `work` 的電腦只有公司帳號，直接用 `~/.claude`，不需要 `claude-work`。那台的 `settings.json` 也連到這個公開 repo，所以公司專用的設定要另外處理，等設定那台電腦時再決定。

@@ -55,6 +55,7 @@ _CONFIGS_ROOT="${${(%):-%x}:A:h:h}"
 alias skill-add="$_CONFIGS_ROOT/scripts/skill-add.sh"
 alias skill-update="$_CONFIGS_ROOT/scripts/skill-update.sh"
 alias skill-list="$_CONFIGS_ROOT/scripts/list-skills.sh"
+alias claude-work-sync="$_CONFIGS_ROOT/scripts/sync-work-settings.sh"
 
 # Shell integrations (each only if installed)
 command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
@@ -69,14 +70,13 @@ _zsh_plugin zsh-syntax-highlighting
 
 # claude-work: Claude Code on the work account. `claude` and the desktop app use ~/.claude (personal).
 # ~/.claude-work (set up by scripts/link-agent-config.sh) links CLAUDE.md, hooks and skills back here. Its
-# settings.json is rebuilt on every start from the shared settings plus the machine overlay
-# ~/.config/_configs/claude-work.settings.json (the work plugin block, kept out of this repo).
+# settings.json is rebuilt on every start by scripts/sync-work-settings.sh (`claude-work-sync` runs only that).
 # Loads the work keys first (bw-env work) unless this terminal already has them.
 claude-work() {
   local dir="$HOME/.claude-work" overlay="$HOME/.config/_configs/claude-work.settings.json"
   [ -f "$overlay" ] || { echo "Missing $overlay (see README: 公司帳號)" >&2; return 1; }
   [ "${BW_ENV_FOLDER:-}" = env-work ] || bw-env work || return 1
-  jq -s '.[0] * .[1]' "$_CONFIGS_ROOT/agent-skills/settings.json" "$overlay" > "$dir/settings.json" || return 1
+  "$_CONFIGS_ROOT/scripts/sync-work-settings.sh" || return 1
   CLAUDE_CONFIG_DIR="$dir" command claude "$@"
 }
 
